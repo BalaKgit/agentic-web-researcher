@@ -33,6 +33,10 @@ flowchart TB
   s1 --> s2 --> s3 --> out
 ```
 
+![web-researcher demo workflow](assets/demo.gif)
+
+![Rich pipeline progress tree from web-researcher demo](assets/cli-pipeline.svg)
+
 ## Zero-API-key quickstart
 
 Requires [uv](https://docs.astral.sh/uv/).
@@ -65,19 +69,29 @@ When `FIRECRAWL_API_KEY` is set, Stage 1 prefers Firecrawl; otherwise fixtures (
 
 ## Sample brief excerpt
 
+From `research_output/brief.md` after `uv run web-researcher demo`:
+
 ```markdown
 # Intelligence Brief: Acme SaaS
+
+## Product positioning
+
+Acme SaaS is a **multi-tenant agentic operations platform** that helps developers
+and enterprises ship reliable automations…
 
 ## Claims & verification
 
 > **We are SOC 2 Type II certified and support SSO for enterprises.**
 > Status: `verified` · Primary source: [^2]
-> Corroboration: https://acme-saas.example/security
+> Corroboration: https://acme.saas.example/security
+
+> **Our platform processes over 10 million workflow runs per month.**
+> Status: `verified` · Primary source: [^2]
 
 ## Verification summary
 
-- **verified**: 3
-- **single_source**: 1
+- **verified**: 2
+- **single_source**: 3
 - **unverified**: 0
 ```
 
