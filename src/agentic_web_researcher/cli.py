@@ -55,14 +55,18 @@ def analyze(
     pipeline = ResearchPipeline()
     callbacks = PipelineCallbacks(on_stage_start=on_start, on_stage_complete=on_complete)
 
-    with Progress(
-        SpinnerColumn(),
-        TextColumn("[progress.description]{task.description}"),
-        console=console,
-        transient=True,
-    ) as progress:
-        progress.add_task("Running pipeline…", total=None)
-        report = pipeline.run(target, callbacks=callbacks)
+    try:
+        with Progress(
+            SpinnerColumn(),
+            TextColumn("[progress.description]{task.description}"),
+            console=console,
+            transient=True,
+        ) as progress:
+            progress.add_task("Running pipeline…", total=None)
+            report = pipeline.run(target, callbacks=callbacks)
+    except (RuntimeError, ValueError) as exc:
+        console.print(f"[bold red]Error:[/bold red] {exc}")
+        raise typer.Exit(code=1) from exc
 
     console.print(tree)
     md_path, json_path = write_outputs(report, output)

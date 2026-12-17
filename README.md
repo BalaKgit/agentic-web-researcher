@@ -58,6 +58,8 @@ uv run web-researcher analyze https://example.com -o ./research_output
 uv run web-researcher schema
 ```
 
+If crawling or extraction fails (for example, no reachable HTML pages), the CLI prints a short error and exits with code `1` instead of a Python traceback.
+
 ### Optional: Firecrawl
 
 ```bash
